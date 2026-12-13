@@ -1,98 +1,34 @@
-<!DOCTYPE html>
-<html lang="ja">
+<!-- ... existing code ... -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PINBALL ROGUE - v4.1 PATCH & TOOLTIP UPDATE</title>
+<title>PINBALL ROGUE - v4.2 SPLIT COLOR & SKIP REROLL</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-body{margin:0;background:#070a12;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;overflow:hidden}
-#game-wrapper{position:relative;width:min(100vw,calc(100dvh*520/920));max-width:520px;aspect-ratio:520/920;max-height:100dvh;background:#0d1322;border:2px solid #334155;border-radius:16px;overflow:hidden;box-shadow:0 0 36px rgba(56,189,248,.18)}
-canvas{display:block;width:100%;height:100%}
-#hud{position:absolute;top:0;left:0;right:0;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(7,10,18,.95),rgba(7,10,18,0));pointer-events:none;font-size:13px;z-index:5}
-.hud-box{display:flex;flex-direction:column}.hud-label{font-size:10px;color:#94a3b8;letter-spacing:.05em}
-.hud-val{font-size:15px;font-weight:800;color:#f8fafc}.accent{color:#38bdf8}.gold{color:#fbbf24}.pink{color:#f472b6}
-.hud-btns{display:flex;gap:5px;pointer-events:auto}
-.hud-btn{background:#1e293b;border:1.5px solid #38bdf8;color:#38bdf8;font-weight:800;font-size:11px;padding:5px 8px;border-radius:999px;cursor:pointer}
-.hud-btn.notes{border-color:#a855f7;color:#d8b4fe}
-.hud-btn:active{transform:scale(.95)}
-#active-upgrades{position:absolute;top:48px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none;z-index:6}
-.badge{pointer-events:auto;cursor:help;background:rgba(15,23,42,.9);border:1px solid #38bdf8;color:#e0f2fe;font-size:10px;padding:2px 7px;border-radius:5px;transition:transform .1s,border-color .1s}
-.badge:hover{border-color:#fbbf24;transform:translateY(-1px)}
-.badge.cursed{border-color:#ef4444;color:#fecaca;background:rgba(69,10,10,.9)}
-#buff-tooltip{position:absolute;z-index:25;max-width:260px;background:rgba(15,23,42,.97);border:1.5px solid #38bdf8;border-radius:10px;padding:8px 11px;font-size:11px;line-height:1.4;color:#f1f5f9;box-shadow:0 8px 24px rgba(0,0,0,.65);pointer-events:none}
-#buff-tooltip.cursed{border-color:#ef4444}
-#buff-tooltip-title{font-weight:800;color:#38bdf8;margin-bottom:2px;font-size:12px}
-#buff-tooltip.cursed #buff-tooltip-title{color:#f87171}
-#controls-hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:rgba(148,163,184,.72);pointer-events:none}
-.overlay{position:absolute;inset:0;background:rgba(7,10,18,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;z-index:10;overflow-y:auto}
-.hidden{display:none!important}
-h1{margin:0 0 8px;font-size:25px;letter-spacing:.07em;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-p.sub{margin:0 0 14px;font-size:13px;color:#94a3b8;line-height:1.5}
-.btn{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;border:none;padding:11px 26px;font-size:15px;font-weight:700;border-radius:999px;cursor:pointer}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.btn.secondary{background:#1e293b;border:1.5px solid #475569;color:#e2e8f0}
-.cards{display:flex;flex-direction:column;gap:8px;width:100%}
-.card{background:#162033;border:1.5px solid #334155;border-radius:12px;padding:10px 13px;text-align:left;cursor:pointer;color:#e2e8f0;width:100%}
-.card:hover,.card:active{border-color:#38bdf8;background:#1e2d47}
-.card.cursed{background:#261218;border-color:#dc2626}
-.card.cursed:hover,.card.cursed:active{border-color:#f87171;background:#361820}
-.card-title{font-size:14px;font-weight:700;color:#38bdf8;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
-.card.cursed .card-title{color:#f87171}
-.card-tag{font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(239,68,68,.25);color:#fca5a5}
-.card-desc{font-size:12px;color:#cbd5e1;line-height:1.35}
-#inventory{width:100%;margin-top:11px;text-align:left}
-#inventory h2{font-size:12px;color:#94a3b8;margin:0 0 6px}
-.inv-row{display:flex;gap:8px;align-items:center;background:rgba(22,32,51,.85);border:1px solid #334155;border-radius:10px;padding:6px 10px;margin-bottom:5px;font-size:12px;cursor:help}
-.inv-row.cursed{border-color:#991b1b;background:rgba(69,10,10,.45)}
-.inv-row span{flex:1}
+<!-- ... existing code ... -->
 .inv-row button{background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:11px}
 .inv-row button.swap{border-color:#f59e0b;color:#fbbf24}
+#reward-actions{display:flex;gap:8px;width:100%;margin-top:8px}
+#reward-actions button{flex:1;padding:9px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid #475569;background:#1e293b;color:#e2e8f0}
+#reward-actions button:disabled{opacity:.42;cursor:not-allowed}
+#reward-actions button.reroll-use{border-color:#38bdf8;color:#38bdf8}
+#reward-actions button.skip-gain{border-color:#fbbf24;color:#fbbf24}
 #reward-msg{font-size:12px;color:#fbbf24;min-height:18px;margin:6px 0 0}
 /* Help & Patch Notes Modal */
-#help-list,#patch-list{width:100%;max-height:66dvh;overflow-y:auto;text-align:left;display:flex;flex-direction:column;gap:8px;margin-bottom:14px;padding-right:2px}
-.help-item{background:#162033;border:1px solid #334155;border-radius:10px;padding:9px 11px}
-.help-item.new-unlock{border-color:#fbbf24;background:#262115}
-.help-head{font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:3px;display:flex;justify-content:space-between}
-.help-item.new-unlock .help-head{color:#fbbf24}
-.help-body{font-size:12px;color:#cbd5e1;line-height:1.45}
-.help-body ul{margin:4px 0 0 16px;padding:0}
-.help-body li{margin-bottom:3px}
-</style>
-</head>
-<body>
-<div id="game-wrapper">
-<canvas id="gameCanvas" width="520" height="920"></canvas>
-
-<div id="hud">
-  <div class="hud-box"><span class="hud-label">STAGE</span><span class="hud-val accent" id="ui-stage">1</span></div>
-  <div class="hud-box" style="align-items:center"><span class="hud-label">SCORE / TARGET</span><span class="hud-val gold"><span id="ui-score">0</span> / <span id="ui-target">1500</span></span></div>
-  <div class="hud-box" style="align-items:flex-end"><span class="hud-label">MULT / BALLS</span><span class="hud-val pink"><span id="ui-mult">1.0</span>x | ●<span id="ui-balls">3</span></span></div>
-  <div class="hud-btns">
-    <button class="hud-btn notes" id="btn-notes">NOTES</button>
-    <button class="hud-btn" id="btn-help">? HELP</button>
-  </div>
-</div>
-<div id="active-upgrades"></div>
-<div id="buff-tooltip" class="hidden">
-  <div id="buff-tooltip-title"></div>
-  <div id="buff-tooltip-desc"></div>
-</div>
-<div id="controls-hint">←/→: フリッパー | Space長押し: 発射 (スマホ: 左下/右下/右レーン長押し)</div>
-
+<!-- ... existing code ... -->
 <!-- Start Screen -->
 <div id="screen-start" class="overlay">
   <h1>SPACE PINBALL ROGUE</h1>
   <p class="sub">
     ステージ3・6・9ごとに新ギミックが解放され図鑑に追記！<br>
     Stage 5以上からはハイリスクな「呪い契約」も解禁。<br>
-    所持バフにカーソルを合わせると効果詳細を確認できる。<br><br>
+    報酬を選ばずスキップすると「リロール権」を貯められる。<br><br>
     PC: ←/→（A/D）、Space長押しで発射<br>
     スマホ: 左下/右下タップ、右端長押しで発射
   </p>
   <div class="btn-row">
     <button class="btn" id="btn-start">LAUNCH MISSION</button>
-    <button class="btn secondary" id="btn-start-notes">PATCH NOTES (v4.1)</button>
+    <button class="btn secondary" id="btn-start-notes">PATCH NOTES (v4.2)</button>
   </div>
 </div>
 
@@ -101,164 +37,31 @@ p.sub{margin:0 0 14px;font-size:13px;color:#94a3b8;line-height:1.5}
   <h1 style="font-size:23px">MISSION COMPLETE!</h1>
   <p class="sub" id="unlock-banner" style="margin-bottom:6px;color:#38bdf8">強化パーツ・呪い契約から1つ選択（所持枠 5）</p>
   <div class="cards" id="reward-cards"></div>
+  <div id="reward-actions">
+    <button id="btn-use-reroll" class="reroll-use">リロール使用 (残り 0)</button>
+    <button id="btn-skip-reward" class="skip-gain">選ばず進む (リロール +1)</button>
+  </div>
   <p id="reward-msg"></p>
   <div id="inventory"><h2>所持バフ・呪い（ホバーで詳細 / 売却で解除＆リロール）</h2><div id="inventory-list"></div></div>
 </div>
 
 <!-- Help / Gimmick Codex Screen -->
-<div id="screen-help" class="overlay hidden">
-  <h1 style="font-size:22px">GIMMICK CODEX</h1>
-  <p class="sub" style="margin-bottom:8px">解放済みギミック＆ルール一覧（ステージ進行で自動追加）</p>
-  <div id="help-list"></div>
-  <button class="btn" id="btn-close-help">BACK TO GAME</button>
-</div>
-
-<!-- Patch Notes Screen -->
-<div id="screen-notes" class="overlay hidden">
-  <h1 style="font-size:22px">PATCH NOTES</h1>
-  <p class="sub" style="margin-bottom:8px">アップデート履歴（同一リンクで継続更新）</p>
-  <div id="patch-list"></div>
-  <button class="btn" id="btn-close-notes">CLOSE</button>
-</div>
-
-<!-- Game Over Screen -->
-<div id="screen-gameover" class="overlay hidden">
-  <h1>MISSION FAILED</h1>
-  <p class="sub" id="gameover-stats">到達ステージ: 1 / 合計スコア: 0</p>
-  <button class="btn" id="btn-retry">RETRY</button>
-</div>
-</div>
-
-<script>
-(() => {
-'use strict';
-// ===== v4.1 CONFIG =====
-const CONFIG = {
-  width: 520,
-  height: 920,
-  gravity: 800,
-  maxSpeed: 1440,
-  launchMinSpeed: 1020,
-  launchMaxSpeed: 1420,
-  substeps: 6,
-  maxBalls: 8,
-  maxParticles: 200,
-  maxFloatingTexts: 40,
-  maxInventory: 5,
-  targetBase: 1500,
-  targetGrowth: 1.35,
-  ballRadius: 12.5,
-  bumperBounce: 575,
-  wallRestitution: 0.72,
-  flipperRestitution: 0.80,
-  soundThrottleMs: 40
-};
-const W = CONFIG.width, H = CONFIG.height;
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-
-// --- Web Audio ---
-let audioCtx = null, comboNoteIndex = 0;
-const scaleFreqs = [261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880];
-const lastSoundAt = {};
-function initAudio(){
-  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==='suspended') audioCtx.resume();
-}
-function playTone(freq,type='sine',duration=0.12,vol=0.15,key='tone'){
-  if(!audioCtx) return;
-  const now = performance.now();
-  if(lastSoundAt[key] && now-lastSoundAt[key] < CONFIG.soundThrottleMs) return;
-  lastSoundAt[key] = now;
-  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-  osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+duration);
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.start(); osc.stop(audioCtx.currentTime+duration);
-}
-function playBumperSound(){
-  const f=scaleFreqs[comboNoteIndex++%scaleFreqs.length];
-  playTone(f,'triangle',0.15,0.18,'bumper');
-  playTone(f*1.5,'sine',0.09,0.09,'bumper2');
-}
-function playFlipperSound(){ playTone(145,'square',0.055,0.08,'flipper'); }
-function playSpinnerSound(speed){
-  const f = 420 + Math.min(500, speed * 25);
-  playTone(f,'triangle',0.045,0.09,'spinner');
-}
-function playRolloverSound(allLit){
-  if(allLit){
-    [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>playTone(f,'triangle',0.22,0.16,'lane'+i),i*55));
-  } else playTone(740,'sine',0.12,0.14,'rollover');
-}
-function playWarpSound(eject=false){
-  if(eject) playTone(880,'sawtooth',0.2,0.16,'warpeject');
-  else playTone(220,'sine',0.28,0.16,'warpin');
-}
-function playTargetSound(all){
-  if(all){
-    [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>playTone(f,'triangle',0.25,0.18,'all'+i),i*60));
-  } else playTone(660,'sine',0.14,0.15,'target');
-}
-function playDrainSound(){ playTone(180,'sawtooth',0.35,0.15,'drain'); }
-
-// --- 動的ギミック図鑑（ステージ進行で自動アンロック）---
-const GIMMICK_CODEX = [
-  {
-    id: 'bumper', unlockStage: 1,
-    title: 'ジェットバンパー（上部3基）',
-    desc: 'ボールを強く弾き返す主力得点源。連続ヒットでコンボ音階が上昇。'
-  },
-  {
-    id: 'rollover', unlockStage: 1,
-    title: '上部ロールオーバー3レーン（★ランプ）',
-    desc: '上部3本の通路を通過すると★が点灯。3つ全点灯で倍率 +0.5x ＆ 500点ボーナス。'
-  },
-  {
-    id: 'spinner', unlockStage: 1,
-    title: 'スピナー（左中段の回転羽根）',
-    desc: 'ボールが通過する勢いで高速回転し、半回転ごとに連続スコアが入る。'
-  },
-  {
-    id: 'warp', unlockStage: 1,
-    title: 'ワープホール（右上紫の渦）',
-    desc: 'ボールを吸い込み0.5秒チャージ後、倍率 +0.3x ＆ 350点を付与して左下へ高速射出。'
-  },
-  {
-    id: 'targets', unlockStage: 1,
-    title: 'ドロップターゲット（中段緑プレート）',
-    desc: '当てると沈む的。全枚消灯で倍率 +0.5x ＆ 600点ボーナス後に復活する。'
-  },
-  {
-    id: 'kickback_side', unlockStage: 3,
-    title: '【Stage 3解放】キックバック防壁＆サイドバンパー',
-    desc: '左アウトレーンに緊急打ち返し装置（緑ゲート）が出現し、各ステージ1回落下を救出。中段左右に小型バンパー2基も追加。'
-  },
-  {
-    id: 'cursed_pact', unlockStage: 5,
-    title: '【Stage 5解放】呪い契約（CURSED PACT）',
-    desc: 'ステージ5以降（クリア報酬の抽選時）から、デメリットと強力なバフがセットになった赤枠の契約カードが出現するようになる。'
-  },
-  {
-    id: 'hyper_loop', unlockStage: 6,
-    title: '【Stage 6解放】ハイスピード・ループ軌道',
-    desc: '盤面上部外周の高速センサー（青ゲート）を通過すると「LOOP!」判定となり、連続通過で倍率とボーナスが跳ね上がる。'
-  },
-  {
-    id: 'gravity_core', unlockStage: 9,
-    title: '【Stage 9解放】グラビティコア＆ターゲット7枚化',
-    desc: '盤面中央に周期的な重力異常帯が発生しボールの軌道を曲げる。ドロップターゲットも7枚編成へ強化。'
-  }
-];
-let newlyUnlockedId = null;
-
+<!-- ... existing code ... -->
 // --- パッチノート履歴 ---
 const PATCH_NOTES = [
   {
-    version: 'v4.1 (Current)',
-    date: 'バランス＆UI改善',
+    version: 'v4.2 (Current)',
+    date: '視認性＆報酬スキップ改善',
     isLatest: true,
+    items: [
+      '分裂して増えたボールの色をピンク系に変更し、本体の白/水色ボールと一目で区別できるように改善。',
+      'クリア報酬画面で「選ばず進む（リロール +1）」ボタンを追加。所持枠が満杯の時や欲しいカードがない時に無理に選ばず次ステージへ進め、貯めたリロール権で引き直せるように変更。'
+    ]
+  },
+  {
+    version: 'v4.1',
+    date: 'バランス＆UI改善',
+    isLatest: false,
     items: [
       'デメリット付き「呪い契約（CURSED PACT）」の出現条件をステージ5以上に調整（序盤の事故防止）。',
       '画面上部の所持バフバッジおよび報酬画面の所持一覧にカーソルを合わせる（またはタップする）と、効果詳細のツールチップが表示されるように改善。',
@@ -287,218 +90,22 @@ const PATCH_NOTES = [
 ];
 
 // --- バフ＆呪い契約（デバフ＋強力バフ）カタログ ---
-const UPGRADE_POOL = [
-  {id:'mult_bumper', cursed:false, name:'乗算バンパー', desc:'バンパーヒットごとに倍率 +0.2x（重複でスタック）'},
-  {id:'long_flipper', cursed:false, name:'ロングフリッパー', desc:'フリッパー長 +8%（最大1.16倍まで。緊張感は維持）'},
-  {id:'split_ball', cursed:false, name:'スプリット球', desc:'ステージ最初の球がバンパーヒットで分裂（重複で回数増）'},
-  {id:'spinner_overdrive', cursed:false, name:'ターボスピナー', desc:'スピナー回転スコア2倍＆6回転ごとに倍率 +0.1x'},
-  {id:'thunder_chain', cursed:false, name:'サンダー連鎖', desc:'バンパーヒット時、別バンパーにも電撃連鎖が発生'},
-  {id:'warp_reactor', cursed:false, name:'ワープ増幅器', desc:'ワープ突入時のボーナス2倍＆全レーンランプ点灯'},
-  {id:'repair_ball', cursed:false, name:'緊急ボール補給', desc:'現在の持ち球を即座に +1 回復（重複時は最大値も+1）'},
-  // --- 呪い契約（赤枠・デバフ＋強力バフ）---
-  {id:'curse_short_flip', cursed:true, name:'【呪い】短小フリッパーの代償', desc:'デバフ: フリッパー長 -12% ／ 恩恵: 全獲得スコア 1.6倍 ＆ 初期倍率 +0.5x'},
-  {id:'curse_heavy_grav', cursed:true, name:'【呪い】高重力フィールド', desc:'デバフ: 重力 1.25倍（落下高速化） ／ 恩恵: スピナー＆ループ得点 2.5倍'},
-  {id:'curse_no_shield', cursed:true, name:'【呪い】背水の陣', desc:'デバフ: キックバック防壁無効 ／ 恩恵: ステージ目標スコア -18% ＆ 初期倍率 +0.8x'},
-  {id:'curse_fragile', cursed:true, name:'【呪い】硝子の心臓', desc:'デバフ: 獲得時に持ち球 -1（残り2球以上時のみ出現） ／ 恩恵: 所持バフ全Lv +1'}
-];
-const upgradeById = id => UPGRADE_POOL.find(u=>u.id===id);
-
+<!-- ... existing code ... -->
 const state = {
   mode:'START', prevMode:'PLAYING',
   stage:1, score:0, totalScore:0, targetScore:CONFIG.targetBase,
   multiplier:1, ballsLeft:3, splitUsedThisStage:0,
+  rerolls:0,
   plungerPower:0, plungerCharging:false, leftPressed:false, rightPressed:false,
   shakeTime:0, hitStop:0,
-  missionStep:0,
-  kickbackReady:false,
-  loopCount:0, loopCooldown:0,
-  gravityPhase:0,
-  inventory:[], // [{id, level}] 最大5枠
-  pendingSwap:null, rewardChoices:[],
-  balls:[], particles:[], floatingTexts:[], lightningLines:[]
-};
-function levelOf(id){ const it=state.inventory.find(i=>i.id===id); return it?it.level:0; }
-function derived(){
-  const shortCurse = levelOf('curse_short_flip');
-  const longBuff = levelOf('long_flipper');
-  const rawFlipScale = 1 + 0.08 * longBuff - 0.12 * shortCurse;
-  const flipperScale = Math.max(0.76, Math.min(1.16, rawFlipScale));
-
-  return {
-    multBumper: 0.2 * levelOf('mult_bumper'),
-    flipperScale,
-    splitCount: levelOf('split_ball'),
-    spinnerLevel: levelOf('spinner_overdrive'),
-    thunderLevel: Math.min(3, levelOf('thunder_chain')),
-    warpLevel: levelOf('warp_reactor'),
-    scoreMult: 1 + 0.6 * shortCurse,
-    gravityMult: 1 + 0.25 * levelOf('curse_heavy_grav'),
-    spinLoopMult: 1 + 1.5 * levelOf('curse_heavy_grav'),
-    noShield: levelOf('curse_no_shield') > 0,
-    targetReduction: Math.max(0.55, 1 - 0.18 * levelOf('curse_no_shield')),
-    startMultBonus: 0.5 * shortCurse + 0.8 * levelOf('curse_no_shield')
-  };
-}
-
-// --- 盤面ジオメトリ（520x920）---
-const LANE_X = 468;
-const WALLS = [
-  {x1:14,y1:70,x2:14,y2:705},
-  {x1:508,y1:70,x2:508,y2:880},
-  {x1:14,y1:70,x2:508,y2:70},
-  {x1:415,y1:70,x2:508,y2:165},
-  {x1:14,y1:165,x2:105,y2:70},
-  {x1:LANE_X,y1:195,x2:LANE_X,y2:880},
-  // 上段ロールオーバー3レーン仕切り
-  {x1:150,y1:115,x2:150,y2:175},
-  {x1:215,y1:115,x2:215,y2:175},
-  {x1:280,y1:115,x2:280,y2:175},
-  {x1:345,y1:115,x2:345,y2:175},
-  // 左サイドレーン（スピナー通路）
-  {x1:14,y1:360,x2:62,y2:410},
-  {x1:62,y1:410,x2:62,y2:520},
-  // 下部アウトレーン〜インレーンガイド
-  {x1:14,y1:705,x2:142,y2:816},
-  {x1:LANE_X,y1:705,x2:338,y2:816},
-  // スリングショット
-  {x1:56,y1:585,x2:56,y2:675},
-  {x1:56,y1:675,x2:114,y2:716},
-  {x1:114,y1:716,x2:56,y2:585,bouncy:1.48},
-  {x1:424,y1:585,x2:424,y2:675},
-  {x1:424,y1:675,x2:366,y2:716},
-  {x1:366,y1:716,x2:424,y2:585,bouncy:1.48}
-];
-
-const rollovers = [
-  {x:182.5, y:145, r:15, lit:false, cooldown:0},
-  {x:247.5, y:145, r:15, lit:false, cooldown:0},
-  {x:312.5, y:145, r:15, lit:false, cooldown:0}
-];
-
-const baseBumpers = [
-  {x:247, y:265, r:28, baseScore:120, pulse:0, color:'#38bdf8', minStage:1},
-  {x:172, y:365, r:26, baseScore:100, pulse:0, color:'#f472b6', minStage:1},
-  {x:322, y:365, r:26, baseScore:100, pulse:0, color:'#fbbf24', minStage:1},
-  {x:98,  y:310, r:20, baseScore:130, pulse:0, color:'#34d399', minStage:3},
-  {x:396, y:340, r:20, baseScore:130, pulse:0, color:'#34d399', minStage:3}
-];
-function activeBumpers(){ return baseBumpers.filter(b => state.stage >= b.minStage); }
-
-const spinner = { x1:62, y1:455, x2:118, y2:455, cx:90, cy:455, angle:0, angVel:0, accumAngle:0, spinTicks:0 };
-const warpHole = { x:386, y:245, r:21, cooldown:0, pulse:0 };
-const loopSensor = { x1:105, y1:92, x2:150, y2:125 };
-const gravityCore = { x:247, y:395, r:88 };
-
-let targets = [];
-function resetTargets(){
-  if(state.stage >= 9){
-    targets = [104,152,200,247,294,342,390].map((x,i)=>({
-      x, y: 492 - Math.abs(i-3) * 11, w: 28, h: 13, active: true
-    }));
-  } else {
-    targets = [132,190,247,304,362].map((x,i)=>({
-      x, y: 485 - Math.abs(i-2) * 14, w: 32, h: 13, active: true
-    }));
-  }
-}
-
-const flippers = [
-  {side:'left', px:142, py:816, baseLen:64, radius:9, restAngle:0.46, activeAngle:-0.42, angle:0.46, angVel:0},
-  {side:'right', px:338, py:816, baseLen:64, radius:9, restAngle:Math.PI-0.46, activeAngle:Math.PI+0.42, angle:Math.PI-0.46, angVel:0}
-];
-
-// --- エフェクト＆スコア ---
-function spawnParticles(x,y,color,count=12){
-  for(let i=0;i<count;i++){
-    if(state.particles.length>=CONFIG.maxParticles) state.particles.shift();
-    const ang=Math.random()*Math.PI*2, spd=60+Math.random()*220;
-    state.particles.push({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,life:0.35+Math.random()*0.25,maxLife:0.6,color,size:2+Math.random()*3});
-  }
-}
-function spawnFloatingText(x,y,text,color='#fff'){
-  if(state.floatingTexts.length>=CONFIG.maxFloatingTexts) state.floatingTexts.shift();
-  state.floatingTexts.push({x,y,text,color,life:0.85,vy:-48});
-}
-function addScore(raw,x,y,color='#fbbf24'){
-  const pts=Math.round(raw * derived().scoreMult * state.multiplier);
-  state.score+=pts; state.totalScore+=pts;
-  if(x!==undefined) spawnFloatingText(x,y,'+'+pts,color);
-  updateHUD();
-  if(state.mode==='PLAYING'&&state.score>=state.targetScore) onStageClear();
-}
-function advanceMission(stepCleared){
-  if(state.missionStep === stepCleared){
-    state.missionStep = (state.missionStep + 1) % 3;
-    const bonus = 500 + state.stage * 150;
-    addScore(bonus, 240, 575, '#a855f7');
-    spawnFloatingText(240, 552, 'MISSION CLEAR!', '#38bdf8');
-  }
-}
-function updateHUD(){
-  document.getElementById('ui-stage').textContent=state.stage;
-  document.getElementById('ui-score').textContent=state.score.toLocaleString();
-  document.getElementById('ui-target').textContent=state.targetScore.toLocaleString();
-  document.getElementById('ui-mult').textContent=state.multiplier.toFixed(1);
-  document.getElementById('ui-balls').textContent=state.ballsLeft;
-}
-
-// --- バフツールチップ制御 ---
-const tooltipEl = document.getElementById('buff-tooltip');
-const tooltipTitleEl = document.getElementById('buff-tooltip-title');
-const tooltipDescEl = document.getElementById('buff-tooltip-desc');
-
-function showBuffTooltip(targetEl, meta, level){
-  tooltipTitleEl.textContent = `${meta.name} (Lv.${level})`;
-  tooltipDescEl.textContent = meta.desc;
-  tooltipEl.className = meta.cursed ? 'cursed' : '';
-  tooltipEl.classList.remove('hidden');
-
-  const wrapperRect = document.getElementById('game-wrapper').getBoundingClientRect();
-  const targetRect = targetEl.getBoundingClientRect();
-  const tipRect = tooltipEl.getBoundingClientRect();
-
-  let left = targetRect.left - wrapperRect.left;
-  let top = targetRect.bottom - wrapperRect.top + 6;
-
-  if(left + tipRect.width > wrapperRect.width - 10){
-    left = Math.max(10, wrapperRect.width - tipRect.width - 10);
-  }
-  if(top + tipRect.height > wrapperRect.height - 10){
-    top = Math.max(10, targetRect.top - wrapperRect.top - tipRect.height - 6);
-  }
-  tooltipEl.style.left = left + 'px';
-  tooltipEl.style.top = top + 'px';
-}
-function hideBuffTooltip(){
-  tooltipEl.classList.add('hidden');
-}
-function attachTooltipEvents(el, meta, level){
-  el.addEventListener('mouseenter', () => showBuffTooltip(el, meta, level));
-  el.addEventListener('mouseleave', hideBuffTooltip);
-  el.addEventListener('click', (e) => {
-    e.stopPropagation();
-    showBuffTooltip(el, meta, level);
-  });
-}
-
-function renderUpgradeBadges(){
-  const c=document.getElementById('active-upgrades'); c.innerHTML='';
-  hideBuffTooltip();
-  state.inventory.forEach(it=>{
-    const meta = upgradeById(it.id);
-    const s=document.createElement('span');
-    s.className='badge' + (meta.cursed ? ' cursed' : '');
-    s.textContent=meta.name+(it.level>1?' Lv.'+it.level:'');
-    attachTooltipEvents(s, meta, it.level);
-    c.appendChild(s);
-  });
-}
+<!-- ... existing code ... -->
 function spawnBallInLane(){
   const d=derived();
   state.balls=[{
     x:488, y:845, vx:0, vy:0, r:CONFIG.ballRadius,
     inLauncher:true, enteredArena:false,
     canSplit:state.splitUsedThisStage<d.splitCount,
+    isSplitClone:false,
     warpHold:0, trail:[]
   }];
   if(state.balls[0].canSplit) state.splitUsedThisStage++;
@@ -508,6 +115,7 @@ function startNewGame(){
   initAudio();
   state.totalScore=0;
   state.ballsLeft=3;
+  state.rerolls=0;
   state.inventory=[];
   state.pendingSwap=null;
   newlyUnlockedId=null;
@@ -515,177 +123,13 @@ function startNewGame(){
   setupStage(1);
 }
 function setupStage(n){
-  state.stage=n; state.score=0;
-  const d = derived();
-  const baseTarget = CONFIG.targetBase * Math.pow(CONFIG.targetGrowth, n-1) * d.targetReduction;
-  state.targetScore = Math.max(800, Math.round(baseTarget / 100) * 100);
-  state.multiplier = Math.round((1 + d.startMultBonus) * 10) / 10;
-  state.splitUsedThisStage=0;
-  state.missionStep=0;
-  state.kickbackReady = (n >= 3 && !d.noShield);
-  state.loopCount=0; state.loopCooldown=0;
-  state.particles=[]; state.floatingTexts=[]; state.lightningLines=[]; state.pendingSwap=null;
-  rollovers.forEach(r=>{ r.lit=false; r.cooldown=0; });
-  spinner.angVel=0; spinner.accumAngle=0; spinner.spinTicks=0;
-  warpHole.cooldown=0;
-  resetTargets(); spawnBallInLane(); state.mode='PLAYING'; hideAllOverlays(); updateHUD();
-}
-function hideAllOverlays(){
-  hideBuffTooltip();
-  ['screen-start','screen-reward','screen-help','screen-notes','screen-gameover'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-}
-function onGameOver(){
-  state.mode='GAMEOVER';
-  hideBuffTooltip();
-  document.getElementById('gameover-stats').textContent='到達ステージ: '+state.stage+' ／ 累計スコア: '+state.totalScore.toLocaleString();
-  document.getElementById('screen-gameover').classList.remove('hidden');
-}
-
-// --- ヘルプ図鑑（動的アンロック表示）---
-function openHelp(){
-  if(state.mode === 'HELP') return;
-  hideBuffTooltip();
-  if(state.mode !== 'NOTES') state.prevMode = state.mode;
-  state.mode = 'HELP';
-  document.getElementById('screen-notes').classList.add('hidden');
-  renderHelpList();
-  document.getElementById('screen-help').classList.remove('hidden');
-}
-function closeHelp(){
-  document.getElementById('screen-help').classList.add('hidden');
-  state.mode = state.prevMode;
-}
-
-// --- パッチノートモーダル ---
-function openNotes(){
-  if(state.mode === 'NOTES') return;
-  hideBuffTooltip();
-  if(state.mode !== 'HELP') state.prevMode = state.mode;
-  state.mode = 'NOTES';
-  document.getElementById('screen-help').classList.add('hidden');
-  renderPatchNotes();
-  document.getElementById('screen-notes').classList.remove('hidden');
-}
-function closeNotes(){
-  document.getElementById('screen-notes').classList.add('hidden');
-  state.mode = state.prevMode;
-}
-function renderPatchNotes(){
-  const list = document.getElementById('patch-list');
-  list.innerHTML = '';
-  PATCH_NOTES.forEach(note => {
-    const div = document.createElement('div');
-    div.className = 'help-item' + (note.isLatest ? ' new-unlock' : '');
-    const ulHtml = note.items.map(txt => `<li>${txt}</li>`).join('');
-    div.innerHTML = `
-      <div class="help-head">
-        <span>${note.version}</span>
-        <span>${note.date}</span>
-      </div>
-      <div class="help-body"><ul>${ulHtml}</ul></div>
-    `;
-    list.appendChild(div);
-  });
-}
-
-function renderHelpList(){
-  const list = document.getElementById('help-list');
-  list.innerHTML = '';
-  const unlocked = GIMMICK_CODEX.filter(g => state.stage >= g.unlockStage);
-  unlocked.forEach(g => {
-    const div = document.createElement('div');
-    div.className = 'help-item' + (g.id === newlyUnlockedId ? ' new-unlock' : '');
-    div.innerHTML = `
-      <div class="help-head">
-        <span>${g.title}</span>
-        <span>${g.id === newlyUnlockedId ? 'NEW!' : '解放済'}</span>
-      </div>
-      <div class="help-body">${g.desc}</div>
-    `;
-    list.appendChild(div);
-  });
-  const nextG = GIMMICK_CODEX.find(g => state.stage < g.unlockStage);
-  if(nextG){
-    const lockedDiv = document.createElement('div');
-    lockedDiv.className = 'help-item';
-    lockedDiv.style.opacity = '0.55';
-    lockedDiv.innerHTML = `
-      <div class="help-head"><span>？？？ （Stage ${nextG.unlockStage} で解放）</span><span>LOCKED</span></div>
-      <div class="help-body">ステージを進めると新しいギミックが盤面に登場し、ここへ記録されます。</div>
-    `;
-    list.appendChild(lockedDiv);
-  }
-}
-
-// --- 報酬・呪い契約・交換・売却 ---
-function rollChoices(){
-  const normalPool = UPGRADE_POOL.filter(u => !u.cursed);
-  // 次ステージ（到達レベル）が5以上になってからデメリット付き呪い契約を解禁
-  const nextStage = state.stage + 1;
-  const cursePool = nextStage >= 5
-    ? UPGRADE_POOL.filter(u => u.cursed && (u.id !== 'curse_fragile' || state.ballsLeft >= 2))
-    : [];
-
-  const shuffledNormal = [...normalPool].sort(()=>Math.random()-0.5);
-  if(cursePool.length > 0 && Math.random() < 0.65){
-    const curse = cursePool[Math.floor(Math.random() * cursePool.length)];
-    state.rewardChoices = [shuffledNormal[0], shuffledNormal[1], curse].sort(()=>Math.random()-0.5);
-  } else {
-    state.rewardChoices = shuffledNormal.slice(0, 3);
-  }
-  renderReward();
-}
-function onStageClear(){
-  state.mode='REWARD'; state.balls=[]; playTargetSound(true);
-  hideBuffTooltip();
-  const nextStage = state.stage + 1;
-  const unlocking = GIMMICK_CODEX.find(g => g.unlockStage === nextStage);
-  const banner = document.getElementById('unlock-banner');
-  if(unlocking){
-    newlyUnlockedId = unlocking.id;
-    banner.style.color = '#fbbf24';
-    banner.textContent = `★ 次ステージで新要素解放: ${unlocking.title.replace(/【.*?】/,'')}（? HELPに追記）`;
-  } else {
-    banner.style.color = '#38bdf8';
-    banner.textContent = nextStage >= 5
-      ? '強化パーツ・呪い契約から1つ選択（所持枠 5）'
-      : '強化パーツを1つ選択（所持枠 5 / Stage 5で呪い契約解禁）';
-  }
-  document.getElementById('reward-msg').textContent='';
-  rollChoices();
-  document.getElementById('screen-reward').classList.remove('hidden');
-}
-function applyImmediateGainEffect(upg){
-  if(upg.id === 'repair_ball'){
-    state.ballsLeft++;
-  } else if(upg.id === 'curse_fragile'){
-    state.ballsLeft = Math.max(1, state.ballsLeft - 1);
-    state.inventory.forEach(it => {
-      if(it.id !== 'curse_fragile') it.level++;
-    });
-  }
-}
-function gainUpgrade(upg){
-  const owned=state.inventory.find(i=>i.id===upg.id);
-  if(owned){
-    owned.level++;
-    applyImmediateGainEffect(upg);
-    finishReward();
-    return;
-  }
-  if(state.inventory.length<CONFIG.maxInventory){
-    state.inventory.push({id:upg.id,level:1});
-    applyImmediateGainEffect(upg);
-    finishReward();
-    return;
-  }
-  state.pendingSwap=upg;
-  document.getElementById('reward-msg').textContent='所持枠が満杯です。「'+upg.name+'」と入れ替える枠を選んでください。';
-  renderReward();
-}
-function finishReward(){ state.pendingSwap=null; renderUpgradeBadges(); setupStage(state.stage+1); }
+<!-- ... existing code ... -->
 function renderReward(){
   const cards=document.getElementById('reward-cards'); cards.innerHTML='';
+  const rerollBtn=document.getElementById('btn-use-reroll');
+  rerollBtn.textContent=`リロール使用 (残り ${state.rerolls})`;
+  rerollBtn.disabled = state.rerolls <= 0;
+
   state.rewardChoices.forEach(upg=>{
     const lv=levelOf(upg.id);
     const div=document.createElement('button');
@@ -696,647 +140,61 @@ function renderReward(){
     cards.appendChild(div);
   });
   const list=document.getElementById('inventory-list'); list.innerHTML='';
-  if(!state.inventory.length) list.innerHTML='<div class="inv-row"><span>まだ何も持っていません</span></div>';
-  state.inventory.forEach((it,idx)=>{
-    const meta = upgradeById(it.id);
-    const row=document.createElement('div');
-    row.className='inv-row' + (meta.cursed ? ' cursed' : '');
-    const label=document.createElement('span');
-    label.textContent=meta.name+' Lv.'+it.level;
-    row.appendChild(label);
-    attachTooltipEvents(row, meta, it.level);
-    if(state.pendingSwap){
-      const swap=document.createElement('button'); swap.className='swap'; swap.textContent='これと交換';
-      swap.onclick=(e)=>{
-        e.stopPropagation();
-        state.inventory[idx]={id:state.pendingSwap.id,level:1};
-        applyImmediateGainEffect(state.pendingSwap);
-        finishReward();
-      };
-      row.appendChild(swap);
-    } else {
-      const sell=document.createElement('button');
-      sell.textContent = meta.cursed ? '解呪してリロール' : '売却してリロール';
-      sell.onclick=(e)=>{
-        e.stopPropagation();
-        hideBuffTooltip();
-        state.inventory.splice(idx,1); renderUpgradeBadges();
-        document.getElementById('reward-msg').textContent = (meta.cursed?'呪いを解除し':'売却し')+'ました。3択を引き直します。';
-        rollChoices();
-      };
-      row.appendChild(sell);
-    }
-    list.appendChild(row);
-  });
-}
-
-// --- 物理演算 ---
-function closestPointOnSegment(px,py,x1,y1,x2,y2){
-  const dx=x2-x1, dy=y2-y1, lenSq=dx*dx+dy*dy;
-  if(!lenSq) return {x:x1,y:y1,t:0};
-  let t=((px-x1)*dx+(py-y1)*dy)/lenSq; t=Math.max(0,Math.min(1,t));
-  return {x:x1+t*dx,y:y1+t*dy,t};
-}
-function triggerBumperHit(bumper,ball,isChain=false){
-  const d=derived();
-  bumper.pulse=1;
-  if(!isChain){ playBumperSound(); state.shakeTime=0.08; state.hitStop=0.014; }
-  if(d.multBumper>0) state.multiplier=Math.round((state.multiplier+d.multBumper)*10)/10;
-  addScore(bumper.baseScore,bumper.x,bumper.y-bumper.r,bumper.color);
-  spawnParticles(bumper.x,bumper.y,bumper.color,isChain?6:14);
-  if(state.mode!=='PLAYING') return;
+<!-- ... existing code ... -->
   if(!isChain&&ball&&ball.canSplit){
     ball.canSplit=false;
     if(state.balls.length<CONFIG.maxBalls){
       state.balls.push({
         x:ball.x+8, y:ball.y,
         vx:-ball.vx*0.9+(Math.random()-0.5)*140, vy:ball.vy,
-        r:ball.r, inLauncher:false, enteredArena:true, canSplit:false, warpHold:0, trail:[]
+        r:ball.r, inLauncher:false, enteredArena:true, canSplit:false, isSplitClone:true, warpHold:0, trail:[]
       });
-      spawnFloatingText(ball.x,ball.y-24,'SPLIT!','#38bdf8');
+      spawnFloatingText(ball.x,ball.y-24,'SPLIT!','#f472b6');
     } else {
       state.multiplier=Math.round((state.multiplier+0.5)*10)/10;
       spawnFloatingText(ball.x,ball.y-24,'MAX BALL +0.5x','#38bdf8');
     }
   }
   if(!isChain&&d.thunderLevel>0){
-    const bList = activeBumpers();
-    const others=bList.filter(b=>b!==bumper);
-    for(let i=0;i<d.thunderLevel;i++){
-      const t=others[Math.floor(Math.random()*others.length)];
-      if(t){
-        state.lightningLines.push({x1:bumper.x,y1:bumper.y,x2:t.x,y2:t.y,life:0.18});
-        triggerBumperHit(t,null,true);
-      }
-      if(state.mode!=='PLAYING') return;
-    }
-  }
-}
-function launchBall(ball,power){
-  const speed=CONFIG.launchMinSpeed+(CONFIG.launchMaxSpeed-CONFIG.launchMinSpeed)*power;
-  ball.vy=-speed; ball.vx=-20;
-  playTone(220+power*200,'sawtooth',0.14,0.15,'launch');
-}
-function updatePhysics(dt){
-  if(state.mode!=='PLAYING') return;
-  if(state.hitStop>0){ state.hitStop-=dt; return; }
-  if(state.shakeTime>0) state.shakeTime-=dt;
-  if(state.plungerCharging) state.plungerPower=Math.min(1,state.plungerPower+dt*1.45);
-  if(state.loopCooldown>0) state.loopCooldown=Math.max(0,state.loopCooldown-dt);
-  state.gravityPhase += dt * 1.8;
-
-  const bList = activeBumpers();
-  bList.forEach(b=>{ if(b.pulse>0) b.pulse=Math.max(0,b.pulse-dt*5); });
-  rollovers.forEach(r=>{ if(r.cooldown>0) r.cooldown=Math.max(0,r.cooldown-dt); });
-  if(warpHole.cooldown>0) warpHole.cooldown=Math.max(0,warpHole.cooldown-dt);
-  warpHole.pulse += dt * 4;
-
-  const d = derived();
-
-  // スピナー回転＆連続スコア
-  if(Math.abs(spinner.angVel) > 0.1){
-    const delta = spinner.angVel * dt;
-    spinner.angle += delta;
-    spinner.accumAngle += Math.abs(delta);
-    spinner.angVel *= Math.pow(0.22, dt);
-    while(spinner.accumAngle >= Math.PI){
-      spinner.accumAngle -= Math.PI;
-      spinner.spinTicks++;
-      playSpinnerSound(Math.abs(spinner.angVel));
-      const basePts = 45 * (1 + d.spinnerLevel) * d.spinLoopMult;
-      addScore(basePts, spinner.cx, spinner.cy - 18, '#38bdf8');
-      if(d.spinnerLevel > 0 && spinner.spinTicks % 6 === 0){
-        state.multiplier = Math.round((state.multiplier + 0.1 * d.spinnerLevel) * 10) / 10;
-        spawnFloatingText(spinner.cx + 24, spinner.cy - 32, 'SPIN MULT!', '#f472b6');
-      }
-      if(state.mode!=='PLAYING') return;
-    }
-  }
-
-  state.particles.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt; });
-  state.particles=state.particles.filter(p=>p.life>0);
-  state.floatingTexts.forEach(ft=>{ ft.y+=ft.vy*dt; ft.life-=dt; });
-  state.floatingTexts=state.floatingTexts.filter(ft=>ft.life>0);
-  state.lightningLines.forEach(l=>l.life-=dt);
-  state.lightningLines=state.lightningLines.filter(l=>l.life>0);
-
-  const subDt=dt/CONFIG.substeps;
-  for(let step=0;step<CONFIG.substeps;step++){
-    flippers.forEach(f=>{
-      const prev=f.angle;
-      const target=(f.side==='left'?state.leftPressed:state.rightPressed)?f.activeAngle:f.restAngle;
-      const diff=target-f.angle, speed=23;
-      f.angle=Math.abs(diff)<speed*subDt?target:f.angle+Math.sign(diff)*speed*subDt;
-      f.angVel=(f.angle-prev)/subDt;
-    });
-
-    for(let i=state.balls.length-1;i>=0;i--){
-      const b=state.balls[i];
-
-      // ワープホール溜め中
-      if(b.warpHold > 0){
-        b.warpHold -= subDt;
-        b.x = warpHole.x; b.y = warpHole.y; b.vx = 0; b.vy = 0;
-        if(b.warpHold <= 0){
-          const ejectAng = Math.PI * 0.72 + (Math.random() - 0.5) * 0.25;
-          b.vx = Math.cos(ejectAng) * 760;
-          b.vy = Math.sin(ejectAng) * 760;
-          warpHole.cooldown = 1.4;
-          playWarpSound(true);
-          spawnParticles(warpHole.x, warpHole.y, '#a855f7', 18);
-        }
-        continue;
-      }
-
-      if(b.inLauncher&&b.y>800&&Math.abs(b.vy)<5&&b.x>460){
-        b.x=488; b.y=845+state.plungerPower*30; b.vx=0; b.vy=0; continue;
-      }
-      if(b.inLauncher&&!b.enteredArena&&b.x>460&&b.y>830&&b.vy>50){
-        b.x=488; b.y=845; b.vx=0; b.vy=0; continue;
-      }
-
-      b.vy += CONFIG.gravity * d.gravityMult * subDt;
-
-      // Stage 9以降: 中央グラビティコアによる周期的引力・斥力
-      if(state.stage >= 9 && !b.inLauncher){
-        const dx = gravityCore.x - b.x, dy = gravityCore.y - b.y;
-        const dist = Math.hypot(dx, dy);
-        if(dist > 15 && dist < gravityCore.r){
-          const wave = Math.sin(state.gravityPhase);
-          const pull = wave * 340;
-          b.vx += (dx / dist) * pull * subDt;
-          b.vy += (dy / dist) * pull * subDt;
-        }
-      }
-
-      b.vx*=(1-0.06*subDt); b.vy*=(1-0.06*subDt);
-      const spd=Math.hypot(b.vx,b.vy);
-      if(spd>CONFIG.maxSpeed){ b.vx=b.vx/spd*CONFIG.maxSpeed; b.vy=b.vy/spd*CONFIG.maxSpeed; }
-      b.x+=b.vx*subDt; b.y+=b.vy*subDt;
-
-      if(b.inLauncher&&b.x<LANE_X-b.r){ b.inLauncher=false; b.enteredArena=true; }
-      if(!b.inLauncher&&!b.enteredArena&&b.x>460&&b.y>830&&b.vy>0){
-        b.inLauncher=true; b.x=488; b.y=845; b.vx=0; b.vy=0; continue;
-      }
-
-      // 壁衝突
-      for(const w of WALLS){
-        const cp=closestPointOnSegment(b.x,b.y,w.x1,w.y1,w.x2,w.y2);
-        const dx=b.x-cp.x, dy=b.y-cp.y, dist=Math.hypot(dx,dy);
-        if(dist<b.r&&dist>0.0001){
-          const nx=dx/dist, ny=dy/dist;
-          b.x=cp.x+nx*b.r; b.y=cp.y+ny*b.r;
-          const vn=b.vx*nx+b.vy*ny;
-          if(vn<0){
-            const rest=w.bouncy||CONFIG.wallRestitution;
-            b.vx-=(1+rest)*vn*nx; b.vy-=(1+rest)*vn*ny;
-            if(w.bouncy){ playTone(320,'square',0.08,0.1,'sling'); addScore(35,cp.x,cp.y,'#f472b6'); }
-          }
-        }
-      }
-      if(state.mode!=='PLAYING') return;
-
-      // Stage 3以降: 左アウトレーン キックバック防壁
-      if(state.kickbackReady && !b.inLauncher && b.x < 56 && b.y > 670 && b.vy > 0){
-        state.kickbackReady = false;
-        b.vy = -1080;
-        b.vx = 240;
-        playTone(680,'sawtooth',0.22,0.18,'kickback');
-        spawnParticles(b.x, b.y, '#10b981', 16);
-        spawnFloatingText(b.x + 28, b.y - 20, 'KICKBACK SAVE!', '#10b981');
-      }
-
-      // Stage 6以降: ハイスピード・ループ軌道センサー
-      if(state.stage >= 6 && state.loopCooldown <= 0){
-        const lCp = closestPointOnSegment(b.x, b.y, loopSensor.x1, loopSensor.y1, loopSensor.x2, loopSensor.y2);
-        if(Math.hypot(b.x - lCp.x, b.y - lCp.y) < b.r + 4 && Math.hypot(b.vx, b.vy) > 480){
-          state.loopCooldown = 0.85;
-          state.loopCount++;
-          state.multiplier = Math.round((state.multiplier + 0.25) * 10) / 10;
-          const pts = 260 * state.loopCount * d.spinLoopMult;
-          playTone(540 + state.loopCount * 60, 'triangle', 0.16, 0.16, 'loop');
-          spawnParticles(lCp.x, lCp.y, '#38bdf8', 12);
-          addScore(pts, lCp.x + 20, lCp.y + 18, '#38bdf8');
-          spawnFloatingText(lCp.x + 32, lCp.y + 36, `LOOP x${state.loopCount}! +0.25x`, '#7dd3fc');
-          if(state.mode!=='PLAYING') return;
-        }
-      }
-
-      // ロールオーバー3レーン
-      for(const r of rollovers){
-        if(r.cooldown <= 0 && Math.hypot(b.x - r.x, b.y - r.y) < b.r + r.r){
-          r.cooldown = 0.45;
-          if(!r.lit){
-            r.lit = true;
-            spawnParticles(r.x, r.y, '#fbbf24', 10);
-            const allLit = rollovers.every(item => item.lit);
-            playRolloverSound(allLit);
-            if(allLit){
-              state.multiplier = Math.round((state.multiplier + 0.5) * 10) / 10;
-              addScore(500, 247, 145, '#fbbf24');
-              spawnFloatingText(247, 125, 'LANES COMPLETE! +0.5x', '#fbbf24');
-              advanceMission(0);
-              rollovers.forEach(item => { item.lit = false; });
-            } else {
-              addScore(100, r.x, r.y - 12, '#fde047');
-            }
-          } else {
-            playTone(620,'sine',0.08,0.08,'rollover_on');
-            addScore(40, r.x, r.y - 10, '#94a3b8');
-          }
-          if(state.mode!=='PLAYING') return;
-        }
-      }
-
-      // スピナー通過
-      const spCp = closestPointOnSegment(b.x, b.y, spinner.x1, spinner.y1, spinner.x2, spinner.y2);
-      if(Math.hypot(b.x - spCp.x, b.y - spCp.y) < b.r + 4){
-        const passSpeed = Math.hypot(b.vx, b.vy);
-        if(passSpeed > 120){
-          const dir = b.vy >= 0 ? 1 : -1;
-          spinner.angVel = dir * Math.min(48, Math.max(Math.abs(spinner.angVel), passSpeed * 0.045));
-        }
-      }
-
-      // ワープホール
-      if(warpHole.cooldown <= 0 && Math.hypot(b.x - warpHole.x, b.y - warpHole.y) < warpHole.r){
-        b.warpHold = 0.48;
-        playWarpSound(false);
-        state.shakeTime = 0.1;
-        const multGain = 0.3 * (1 + d.warpLevel);
-        state.multiplier = Math.round((state.multiplier + multGain) * 10) / 10;
-        const pts = 350 * (1 + d.warpLevel);
-        addScore(pts, warpHole.x, warpHole.y - 24, '#c084fc');
-        spawnFloatingText(warpHole.x, warpHole.y - 44, `WARP! +${multGain.toFixed(1)}x`, '#e879f9');
-        advanceMission(2);
-        if(d.warpLevel > 0) rollovers.forEach(item => { item.lit = true; });
-        if(state.mode!=='PLAYING') return;
-        continue;
-      }
-
-      // バンパー衝突
-      for(const bmp of bList){
-        const dx=b.x-bmp.x, dy=b.y-bmp.y, dist=Math.hypot(dx,dy), min=b.r+bmp.r;
-        if(dist<min&&dist>0.0001){
-          const nx=dx/dist, ny=dy/dist;
-          b.x=bmp.x+nx*min; b.y=bmp.y+ny*min;
-          const bounce=Math.max(CONFIG.bumperBounce,Math.hypot(b.vx,b.vy)*1.12);
-          b.vx=nx*bounce; b.vy=ny*bounce;
-          triggerBumperHit(bmp,b,false);
-          if(state.mode!=='PLAYING') return;
-        }
-      }
-
-      // ドロップターゲット衝突
-      let active=targets.filter(t=>t.active).length;
-      for(const t of targets){
-        if(!t.active) continue;
-        const cx=Math.max(t.x-t.w/2,Math.min(b.x,t.x+t.w/2));
-        const cy=Math.max(t.y-t.h/2,Math.min(b.y,t.y+t.h/2));
-        const dx=b.x-cx, dy=b.y-cy, dist=Math.hypot(dx,dy);
-        if(dist<b.r){
-          t.active=false; active--;
-          if(dist>0.0001){
-            const nx=dx/dist, ny=dy/dist;
-            b.x=cx+nx*b.r; b.y=cy+ny*b.r;
-            const vn=b.vx*nx+b.vy*ny;
-            if(vn<0){ b.vx-=1.8*vn*nx; b.vy-=1.8*vn*ny; }
-          }
-          spawnParticles(t.x,t.y,'#34d399',10);
-          addScore(150,t.x,t.y,'#34d399');
-          if(state.mode!=='PLAYING') return;
-          if(active===0){
-            playTargetSound(true);
-            state.multiplier=Math.round((state.multiplier+0.5)*10)/10;
-            addScore(600,247,460,'#fbbf24');
-            spawnFloatingText(247,440,'TARGETS CLEAR! +0.5x','#34d399');
-            advanceMission(1);
-            setTimeout(()=>{ if(state.mode==='PLAYING') resetTargets(); },650);
-          } else playTargetSound(false);
-        }
-      }
-
-      // フリッパー衝突
-      for(const f of flippers){
-        const len=f.baseLen*d.flipperScale;
-        const tipX=f.px+Math.cos(f.angle)*len, tipY=f.py+Math.sin(f.angle)*len;
-        const cp=closestPointOnSegment(b.x,b.y,f.px,f.py,tipX,tipY);
-        const dx=b.x-cp.x, dy=b.y-cp.y, dist=Math.hypot(dx,dy), min=b.r+f.radius;
-        if(dist<min&&dist>0.0001){
-          const nx=dx/dist, ny=dy/dist;
-          b.x=cp.x+nx*min; b.y=cp.y+ny*min;
-          const surfVx=-f.angVel*(cp.y-f.py), surfVy=f.angVel*(cp.x-f.px);
-          const vn=(b.vx-surfVx)*nx+(b.vy-surfVy)*ny;
-          if(vn<0){
-            b.vx-=(1+CONFIG.flipperRestitution)*vn*nx;
-            b.vy-=(1+CONFIG.flipperRestitution)*vn*ny;
-            if(Math.abs(f.angVel)>2){ b.vx+=surfVx*0.48; b.vy+=surfVy*0.48; }
-          }
-        }
-      }
-
-      if(b.y>H+25&&(b.x<=460||b.enteredArena)){ state.balls.splice(i,1); playDrainSound(); }
-    }
-  }
-  state.balls.forEach(b=>{ b.trail.push({x:b.x,y:b.y}); if(b.trail.length>8) b.trail.shift(); });
-  if(state.mode==='PLAYING'&&state.balls.length===0){
-    state.ballsLeft--; updateHUD();
-    if(state.ballsLeft>0) spawnBallInLane(); else onGameOver();
-  }
-}
-
-// --- 描画 ---
-function glowCircle(x,y,r,color,alpha){
-  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
-  ctx.globalAlpha=alpha; ctx.fillStyle=color; ctx.fill(); ctx.globalAlpha=1;
-}
-function drawBoardArtwork(){
-  ctx.save();
-  ctx.strokeStyle='rgba(56,189,248,0.08)';
-  ctx.lineWidth=1.5;
-  ctx.beginPath(); ctx.arc(240, 340, 175, 0, Math.PI*2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(240, 340, 115, 0, Math.PI*2); ctx.stroke();
-
-  if(state.stage >= 9){
-    const wave = Math.sin(state.gravityPhase);
-    const col = wave >= 0 ? 'rgba(56,189,248,0.12)' : 'rgba(244,114,182,0.12)';
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(gravityCore.x, gravityCore.y, gravityCore.r, 0, Math.PI*2); ctx.fill();
-    ctx.strokeStyle = wave >= 0 ? 'rgba(56,189,248,0.35)' : 'rgba(244,114,182,0.35)';
-    ctx.setLineDash([6, 6]);
-    ctx.beginPath(); ctx.arc(gravityCore.x, gravityCore.y, gravityCore.r * (0.65 + 0.25 * Math.abs(wave)), 0, Math.PI*2); ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  const panelY = 615;
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.roundRect(148, panelY - 26, 184, 54, 10);
-  ctx.fill();
-  ctx.stroke();
-
-  const missions = ['LANES', 'TARGETS', 'WARP'];
-  ctx.font = 'bold 10px sans-serif';
-  ctx.textAlign = 'center';
-  missions.forEach((label, idx) => {
-    const mx = 182 + idx * 58;
-    const isCurrent = state.missionStep === idx;
-    const isDone = state.missionStep > idx;
-    ctx.fillStyle = isCurrent ? '#38bdf8' : (isDone ? '#10b981' : '#1e293b');
-    ctx.beginPath(); ctx.arc(mx, panelY - 8, 6, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = isCurrent ? '#e0f2fe' : '#64748b';
-    ctx.fillText(label, mx, panelY + 14);
-  });
-
-  const blink = 0.35 + 0.35 * Math.sin(performance.now() * 0.008);
-  ctx.fillStyle = `rgba(56, 189, 248, ${blink})`;
-  ctx.beginPath();
-  if(state.missionStep === 0){
-    ctx.moveTo(247, 192); ctx.lineTo(237, 208); ctx.lineTo(257, 208);
-  } else if(state.missionStep === 1){
-    ctx.moveTo(247, 532); ctx.lineTo(237, 516); ctx.lineTo(257, 516);
-  } else {
-    ctx.moveTo(366, 266); ctx.lineTo(350, 274); ctx.lineTo(360, 286);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-function draw(){
-  ctx.save(); ctx.clearRect(0,0,W,H);
-  if(state.shakeTime>0){
-    const mag=4*(state.shakeTime/0.08);
-    ctx.translate((Math.random()-0.5)*mag,(Math.random()-0.5)*mag);
-  }
-
-  ctx.strokeStyle='rgba(56,189,248,0.04)'; ctx.lineWidth=1;
-  for(let x=20;x<W;x+=36){ ctx.beginPath(); ctx.moveTo(x,70); ctx.lineTo(x,H); ctx.stroke(); }
-  for(let y=70;y<H;y+=36){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-
-  drawBoardArtwork();
-
-  if(state.stage >= 6){
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 4;
-    ctx.setLineDash([5, 4]);
-    ctx.beginPath();
-    ctx.moveTo(loopSensor.x1, loopSensor.y1);
-    ctx.lineTo(loopSensor.x2, loopSensor.y2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  if(state.kickbackReady){
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(16, 680);
-    ctx.lineTo(54, 680);
-    ctx.stroke();
-  }
-
-  rollovers.forEach(r => {
-    if(r.lit) glowCircle(r.x, r.y, r.r + 8, '#fbbf24', 0.25);
-    ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI*2);
-    ctx.fillStyle = r.lit ? '#fbbf24' : '#1e293b';
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = r.lit ? '#fef08a' : '#475569';
-    ctx.stroke();
-    ctx.fillStyle = r.lit ? '#0f172a' : '#94a3b8';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('★', r.x, r.y + 1);
-  });
-  ctx.textBaseline = 'alphabetic';
-
-  const warpR = warpHole.r + Math.sin(warpHole.pulse) * 2;
-  glowCircle(warpHole.x, warpHole.y, warpR + 12, '#a855f7', 0.22);
-  ctx.beginPath(); ctx.arc(warpHole.x, warpHole.y, warpR, 0, Math.PI*2);
-  ctx.fillStyle = '#090514'; ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = warpHole.cooldown > 0 ? '#64748b' : '#c084fc';
-  ctx.stroke();
-  ctx.beginPath(); ctx.arc(warpHole.x, warpHole.y, warpR * 0.55, 0, Math.PI*2);
-  ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 1.5; ctx.stroke();
-
-  const bladeHalf = 26 * Math.max(0.25, Math.abs(Math.cos(spinner.angle)));
-  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(spinner.x1, spinner.y1); ctx.lineTo(spinner.x2, spinner.y2); ctx.stroke();
-  ctx.strokeStyle = Math.abs(spinner.angVel) > 2 ? '#38bdf8' : '#94a3b8';
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(spinner.cx - bladeHalf, spinner.cy);
-  ctx.lineTo(spinner.cx + bladeHalf, spinner.cy);
-  ctx.stroke();
-
-  ctx.lineCap='round';
-  WALLS.forEach(w=>{
-    ctx.beginPath(); ctx.moveTo(w.x1,w.y1); ctx.lineTo(w.x2,w.y2);
-    ctx.strokeStyle=w.bouncy?'#f472b6':'#64748b'; ctx.lineWidth=w.bouncy?6:5; ctx.stroke();
-    if(!w.bouncy){
-      ctx.beginPath(); ctx.moveTo(w.x1,w.y1); ctx.lineTo(w.x2,w.y2);
-      ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1.5; ctx.stroke();
-    }
-  });
-
-  const plungerTopY=858+state.plungerPower*30;
-  ctx.fillStyle=state.plungerCharging?'#f59e0b':'#64748b';
-  ctx.fillRect(476,plungerTopY,24,908-plungerTopY);
-  if(state.plungerCharging){
-    ctx.fillStyle='rgba(245,158,11,0.35)';
-    ctx.fillRect(474,845-state.plungerPower*110,28,state.plungerPower*110);
-  }
-
-  targets.forEach(t=>{
-    if(!t.active) return;
-    ctx.fillStyle='rgba(16,185,129,0.35)';
-    ctx.fillRect(t.x-t.w/2-3,t.y-t.h/2-3,t.w+6,t.h+6);
-    ctx.fillStyle='#10b981'; ctx.fillRect(t.x-t.w/2,t.y-t.h/2,t.w,t.h);
-  });
-
-  state.lightningLines.forEach(l=>{
-    ctx.beginPath(); ctx.moveTo(l.x1,l.y1);
-    ctx.lineTo((l.x1+l.x2)/2+(Math.random()-0.5)*24,(l.y1+l.y2)/2+(Math.random()-0.5)*24);
-    ctx.lineTo(l.x2,l.y2);
-    ctx.strokeStyle='rgba(56,189,248,'+Math.min(1,l.life*5)+')'; ctx.lineWidth=3; ctx.stroke();
-  });
-
-  activeBumpers().forEach(b=>{
-    const scale=1+b.pulse*0.25;
-    glowCircle(b.x,b.y,b.r*scale+10,b.color,0.14+b.pulse*0.16);
-    ctx.save(); ctx.translate(b.x,b.y); ctx.scale(scale,scale);
-    ctx.beginPath(); ctx.arc(0,0,b.r,0,Math.PI*2);
-    ctx.fillStyle='#1e293b'; ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle=b.color; ctx.stroke();
-    ctx.beginPath(); ctx.arc(0,0,b.r*0.52,0,Math.PI*2); ctx.fillStyle=b.color; ctx.fill();
-    ctx.restore();
-  });
-
-  const d=derived();
-  flippers.forEach(f=>{
-    const len=f.baseLen*d.flipperScale;
-    const tipX=f.px+Math.cos(f.angle)*len, tipY=f.py+Math.sin(f.angle)*len;
-    ctx.beginPath(); ctx.moveTo(f.px,f.py); ctx.lineTo(tipX,tipY);
-    ctx.strokeStyle='rgba(56,189,248,0.28)'; ctx.lineWidth=f.radius*2+7; ctx.lineCap='round'; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(f.px,f.py); ctx.lineTo(tipX,tipY);
-    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=f.radius*2; ctx.stroke();
-    ctx.beginPath(); ctx.arc(f.px,f.py,4.5,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
-  });
-
+<!-- ... existing code ... -->
+  // ボール
   state.balls.forEach(b=>{
     if(b.warpHold > 0) return;
+    const trailCol = b.isSplitClone ? 'rgba(244,114,182,0.24)' : (b.canSplit ? 'rgba(56,189,248,0.22)' : 'rgba(248,250,252,0.15)');
+    const glowCol  = b.isSplitClone ? '#f472b6' : (b.canSplit ? '#38bdf8' : '#ffffff');
+    const bodyCol  = b.isSplitClone ? '#f9a8d4' : (b.canSplit ? '#7dd3fc' : '#f8fafc');
     b.trail.forEach((pt,idx)=>{
       ctx.beginPath(); ctx.arc(pt.x,pt.y,b.r*(idx/Math.max(1,b.trail.length))*0.7,0,Math.PI*2);
-      ctx.fillStyle=b.canSplit?'rgba(56,189,248,0.22)':'rgba(248,250,252,0.15)'; ctx.fill();
+      ctx.fillStyle=trailCol; ctx.fill();
     });
-    glowCircle(b.x,b.y,b.r+6,b.canSplit?'#38bdf8':'#ffffff',0.18);
+    glowCircle(b.x,b.y,b.r+6,glowCol,0.2);
     ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
-    ctx.fillStyle=b.canSplit?'#7dd3fc':'#f8fafc'; ctx.fill();
+    ctx.fillStyle=bodyCol; ctx.fill();
+    if(b.isSplitClone){
+      ctx.lineWidth=2; ctx.strokeStyle='#ec4899'; ctx.stroke();
+    }
   });
 
-  state.particles.forEach(p=>{
-    ctx.globalAlpha=Math.max(0,p.life/p.maxLife); ctx.fillStyle=p.color;
-    ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size);
-  });
-  ctx.globalAlpha=1;
-  ctx.font='bold 15px sans-serif'; ctx.textAlign='center';
-  state.floatingTexts.forEach(ft=>{
-    ctx.globalAlpha=Math.min(1,ft.life*1.5); ctx.fillStyle=ft.color;
-    ctx.fillText(ft.text,ft.x,ft.y);
-  });
-  ctx.globalAlpha=1;
-  ctx.restore();
-}
-
-// --- 入力 ---
-function releasePlunger(){
-  if(!state.plungerCharging) return;
-  state.plungerCharging=false;
-  const power=Math.max(0.25,state.plungerPower);
-  state.plungerPower=0;
-  state.balls.forEach(b=>{ if(b.inLauncher&&b.y>780&&b.x>460) launchBall(b,power); });
-}
-window.addEventListener('keydown',e=>{
-  if(e.code==='Escape'){
-    if(state.mode==='HELP'){ closeHelp(); return; }
-    if(state.mode==='NOTES'){ closeNotes(); return; }
-  }
-  if(state.mode!=='PLAYING') return;
-  if(e.code==='ArrowLeft'||e.code==='KeyA'){ if(!state.leftPressed) playFlipperSound(); state.leftPressed=true; }
-  if(e.code==='ArrowRight'||e.code==='KeyD'){ if(!state.rightPressed) playFlipperSound(); state.rightPressed=true; }
-  if(e.code==='Space'||e.code==='ArrowDown'){ e.preventDefault(); initAudio(); state.plungerCharging=true; }
-});
-window.addEventListener('keyup',e=>{
-  if(e.code==='ArrowLeft'||e.code==='KeyA') state.leftPressed=false;
-  if(e.code==='ArrowRight'||e.code==='KeyD') state.rightPressed=false;
-  if(e.code==='Space'||e.code==='ArrowDown') releasePlunger();
-});
-function handlePointerDown(clientX){
-  if(state.mode!=='PLAYING') return;
-  initAudio();
-  const rect=canvas.getBoundingClientRect();
-  const relX=(clientX-rect.left)/rect.width;
-  if(relX>0.88) state.plungerCharging=true;
-  else if(relX<0.45){ if(!state.leftPressed) playFlipperSound(); state.leftPressed=true; }
-  else { if(!state.rightPressed) playFlipperSound(); state.rightPressed=true; }
-}
-function handlePointerUp(){ state.leftPressed=false; state.rightPressed=false; releasePlunger(); }
-canvas.addEventListener('mousedown',e=>handlePointerDown(e.clientX));
-window.addEventListener('mouseup',handlePointerUp);
-
-function updateTouchState(e){
-  if(state.mode!=='PLAYING'){
-    state.leftPressed=false; state.rightPressed=false;
-    if(state.plungerCharging) releasePlunger();
-    return;
-  }
-  initAudio();
-  const rect=canvas.getBoundingClientRect();
-  let left=false, right=false, plunger=false;
-  for(let i=0;i<e.touches.length;i++){
-    const relX=(e.touches[i].clientX-rect.left)/rect.width;
-    if(relX>0.88) plunger=true;
-    else if(relX<0.45) left=true;
-    else right=true;
-  }
-  if(left&&!state.leftPressed) playFlipperSound();
-  if(right&&!state.rightPressed) playFlipperSound();
-  state.leftPressed=left;
-  state.rightPressed=right;
-  if(plunger){
-    state.plungerCharging=true;
-  } else if(state.plungerCharging){
-    releasePlunger();
-  }
-}
-canvas.addEventListener('touchstart',e=>{ e.preventDefault(); updateTouchState(e); },{passive:false});
-canvas.addEventListener('touchmove',e=>{ e.preventDefault(); updateTouchState(e); },{passive:false});
-canvas.addEventListener('touchend',e=>{ e.preventDefault(); updateTouchState(e); },{passive:false});
-canvas.addEventListener('touchcancel',e=>{ e.preventDefault(); updateTouchState(e); },{passive:false});
-
-document.getElementById('btn-start').onclick=startNewGame;
-document.getElementById('btn-start-notes').onclick=openNotes;
-document.getElementById('btn-retry').onclick=startNewGame;
-document.getElementById('btn-help').onclick=openHelp;
-document.getElementById('btn-close-help').onclick=closeHelp;
+  // パーティクル＆テキスト
+<!-- ... existing code ... -->
 document.getElementById('btn-notes').onclick=openNotes;
 document.getElementById('btn-close-notes').onclick=closeNotes;
+document.getElementById('btn-use-reroll').onclick=()=>{
+  if(state.rerolls <= 0) return;
+  initAudio();
+  playTone(440,'triangle',0.12,0.16,'reroll');
+  state.rerolls--;
+  state.pendingSwap = null;
+  document.getElementById('reward-msg').textContent = `リロールを使用しました！（残り ${state.rerolls} 回）`;
+  rollChoices();
+};
+document.getElementById('btn-skip-reward').onclick=()=>{
+  initAudio();
+  playTone(523.25,'sine',0.12,0.14,'skip');
+  state.rerolls++;
+  finishReward();
+};
 document.getElementById('game-wrapper').addEventListener('click', hideBuffTooltip);
 
 resetTargets(); updateHUD();
-let lastTime=performance.now();
-function loop(now){
-  const dt=Math.min(0.033,(now-lastTime)/1000);
-  lastTime=now;
-  updatePhysics(dt); draw();
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-})();
-</script>
-</body>
-</html>
+<!-- ... existing code ... -->
