@@ -1,200 +1,181 @@
 <!-- ... existing code ... -->
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PINBALL ROGUE - v4.2 SPLIT COLOR & SKIP REROLL</title>
-<style>
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-<!-- ... existing code ... -->
-.inv-row button{background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:11px}
-.inv-row button.swap{border-color:#f59e0b;color:#fbbf24}
-#reward-actions{display:flex;gap:8px;width:100%;margin-top:8px}
-#reward-actions button{flex:1;padding:9px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid #475569;background:#1e293b;color:#e2e8f0}
-#reward-actions button:disabled{opacity:.42;cursor:not-allowed}
 #reward-actions button.reroll-use{border-color:#38bdf8;color:#38bdf8}
 #reward-actions button.skip-gain{border-color:#fbbf24;color:#fbbf24}
 #reward-msg{font-size:12px;color:#fbbf24;min-height:18px;margin:6px 0 0}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn.secondary{background:#1e293b;border:1.5px solid #475569;color:#e2e8f0;font-size:13px;padding:10px 18px}
+.hud-btns{display:flex;gap:5px;pointer-events:auto}
+#btn-notes{background:#1e293b;border:1.5px solid #a855f7;color:#e9d5ff;font-weight:800;font-size:11px;padding:5px 8px;border-radius:999px;cursor:pointer}
+.badge{pointer-events:auto;cursor:help}
+#buff-tooltip{position:fixed;background:rgba(15,23,42,.97);border:1.5px solid #38bdf8;color:#f8fafc;padding:8px 11px;border-radius:8px;font-size:12px;max-width:250px;z-index:50;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.6);line-height:1.4}
+#buff-tooltip.cursed{border-color:#ef4444;color:#fecaca}
 /* Help & Patch Notes Modal */
-<!-- ... existing code ... -->
+#help-list,#notes-list{width:100%;max-height:64dvh;overflow-y:auto;text-align:left;display:flex;flex-direction:column;gap:8px;margin-bottom:14px;padding-right:2px}
+.help-item{background:#162033;border:1px solid #334155;border-radius:10px;padding:9px 11px}
+.help-item.new-unlock{border-color:#fbbf24;background:#262115}
+.help-head{font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:3px;display:flex;justify-content:space-between}
+.help-item.new-unlock .help-head{color:#fbbf24}
+.help-body{font-size:12px;color:#cbd5e1;line-height:1.4}
+.note-ul{margin:4px 0 0;padding-left:16px;font-size:12px;color:#cbd5e1;line-height:1.45}
+</style>
+</head>
+<body>
+<div id="game-wrapper">
+<canvas id="gameCanvas" width="520" height="920"></canvas>
+
+<div id="hud">
+  <div class="hud-box"><span class="hud-label">STAGE</span><span class="hud-val accent" id="ui-stage">1</span></div>
+  <div class="hud-box" style="align-items:center"><span class="hud-label">SCORE / TARGET</span><span class="hud-val gold"><span id="ui-score">0</span> / <span id="ui-target">1500</span></span></div>
+  <div class="hud-box" style="align-items:flex-end"><span class="hud-label">MULT / BALLS</span><span class="hud-val pink"><span id="ui-mult">1.0</span>x | ●<span id="ui-balls">3</span></span></div>
+  <div class="hud-btns">
+    <button id="btn-notes">NOTES</button>
+    <button id="btn-help">? HELP</button>
+  </div>
+</div>
+<div id="active-upgrades"></div>
+<div id="buff-tooltip" class="hidden"></div>
+<div id="controls-hint">←/→: フリッパー | Space長押し: 発射 (スマホ: 左下/右下/右レーン長押し)</div>
+
 <!-- Start Screen -->
-<div id="screen-start" class="overlay">
-  <h1>SPACE PINBALL ROGUE</h1>
-  <p class="sub">
-    ステージ3・6・9ごとに新ギミックが解放され図鑑に追記！<br>
-    Stage 5以上からはハイリスクな「呪い契約」も解禁。<br>
-    報酬を選ばずスキップすると「リロール権」を貯められる。<br><br>
-    PC: ←/→（A/D）、Space長押しで発射<br>
-    スマホ: 左下/右下タップ、右端長押しで発射
-  </p>
-  <div class="btn-row">
-    <button class="btn" id="btn-start">LAUNCH MISSION</button>
-    <button class="btn secondary" id="btn-start-notes">PATCH NOTES (v4.2)</button>
-  </div>
-</div>
-
-<!-- Stage Clear / Reward Screen -->
-<div id="screen-reward" class="overlay hidden">
-  <h1 style="font-size:23px">MISSION COMPLETE!</h1>
-  <p class="sub" id="unlock-banner" style="margin-bottom:6px;color:#38bdf8">強化パーツ・呪い契約から1つ選択（所持枠 5）</p>
-  <div class="cards" id="reward-cards"></div>
-  <div id="reward-actions">
-    <button id="btn-use-reroll" class="reroll-use">リロール使用 (残り 0)</button>
-    <button id="btn-skip-reward" class="skip-gain">選ばず進む (リロール +1)</button>
-  </div>
-  <p id="reward-msg"></p>
-  <div id="inventory"><h2>所持バフ・呪い（ホバーで詳細 / 売却で解除＆リロール）</h2><div id="inventory-list"></div></div>
-</div>
-
+<!-- ... existing code ... -->
 <!-- Help / Gimmick Codex Screen -->
-<!-- ... existing code ... -->
-// --- パッチノート履歴 ---
-const PATCH_NOTES = [
-  {
-    version: 'v4.2 (Current)',
-    date: '視認性＆報酬スキップ改善',
-    isLatest: true,
-    items: [
-      '分裂して増えたボールの色をピンク系に変更し、本体の白/水色ボールと一目で区別できるように改善。',
-      'クリア報酬画面で「選ばず進む（リロール +1）」ボタンを追加。所持枠が満杯の時や欲しいカードがない時に無理に選ばず次ステージへ進め、貯めたリロール権で引き直せるように変更。'
-    ]
-  },
-  {
-    version: 'v4.1',
-    date: 'バランス＆UI改善',
-    isLatest: false,
-    items: [
-      'デメリット付き「呪い契約（CURSED PACT）」の出現条件をステージ5以上に調整（序盤の事故防止）。',
-      '画面上部の所持バフバッジおよび報酬画面の所持一覧にカーソルを合わせる（またはタップする）と、効果詳細のツールチップが表示されるように改善。',
-      'タイトル画面とHUDから更新履歴を確認できるパッチノート機能を追加。'
-    ]
-  },
-  {
-    version: 'v4.0',
-    date: 'ギミック進化＆呪い実装',
-    isLatest: false,
-    items: [
-      '動的ギミック図鑑（? HELP）を追加。Stage 3・6・9で新ギミックが解放されると自動追記。',
-      'Stage 3（キックバック＆サイドバンパー）、Stage 6（外周ハイスピードループ）、Stage 9（グラビティコア＆ターゲット7枚化）を実装。',
-      'リスク・リターン型の赤枠「呪い契約」4種を追加し、持ち球の自然回復廃止とフリッパー最大長制限で緊張感を強化。'
-    ]
-  },
-  {
-    version: 'v3.0',
-    date: 'スペースカデット風ギミック追加',
-    isLatest: false,
-    items: [
-      '上部ロールオーバー3レーン（★ランプ）、中段スピナー、ワープホール、中央ミッションLED誘導を追加。',
-      'フリッパー初期長を適正サイズに調整し、ボール巨大化バフを廃止。'
-    ]
-  }
-];
+<div id="screen-help" class="overlay hidden">
+  <h1 style="font-size:22px">GIMMICK CODEX</h1>
+  <p class="sub" style="margin-bottom:8px">解放済みギミック＆ルール一覧（ステージ進行で自動追加）</p>
+  <div id="help-list"></div>
+  <button class="btn" id="btn-close-help">BACK TO GAME</button>
+</div>
 
-// --- バフ＆呪い契約（デバフ＋強力バフ）カタログ ---
+<!-- Patch Notes Screen -->
+<div id="screen-notes" class="overlay hidden">
+  <h1 style="font-size:22px">PATCH NOTES</h1>
+  <p class="sub" style="margin-bottom:8px">アップデート履歴</p>
+  <div id="notes-list"></div>
+  <button class="btn" id="btn-close-notes">CLOSE</button>
+</div>
+
+<!-- Game Over Screen -->
 <!-- ... existing code ... -->
-const state = {
-  mode:'START', prevMode:'PLAYING',
-  stage:1, score:0, totalScore:0, targetScore:CONFIG.targetBase,
-  multiplier:1, ballsLeft:3, splitUsedThisStage:0,
-  rerolls:0,
-  plungerPower:0, plungerCharging:false, leftPressed:false, rightPressed:false,
-  shakeTime:0, hitStop:0,
-<!-- ... existing code ... -->
+function renderUpgradeBadges(){
+  const c=document.getElementById('active-upgrades'); c.innerHTML='';
+  state.inventory.forEach(it=>{
+    const meta = upgradeById(it.id);
+    const s=document.createElement('span');
+    s.className='badge' + (meta.cursed ? ' cursed' : '');
+    s.textContent=meta.name+(it.level>1?' Lv.'+it.level:'');
+    s.onmouseenter=(e)=>showBuffTooltip(e, meta, it.level);
+    s.onmouseleave=hideBuffTooltip;
+    s.onclick=(e)=>{ e.stopPropagation(); showBuffTooltip(e, meta, it.level); };
+    c.appendChild(s);
+  });
+}
+function showBuffTooltip(e, meta, lv){
+  const tip = document.getElementById('buff-tooltip');
+  tip.className = meta.cursed ? 'cursed' : '';
+  tip.innerHTML = `<strong>${meta.name} (Lv.${lv})</strong><br>${meta.desc}`;
+  tip.classList.remove('hidden');
+  const rect = e.target.getBoundingClientRect();
+  const top = Math.min(window.innerHeight - 90, rect.bottom + 6);
+  const left = Math.max(10, Math.min(window.innerWidth - 260, rect.left));
+  tip.style.top = top + 'px';
+  tip.style.left = left + 'px';
+}
+function hideBuffTooltip(){
+  document.getElementById('buff-tooltip').classList.add('hidden');
+}
 function spawnBallInLane(){
-  const d=derived();
-  state.balls=[{
-    x:488, y:845, vx:0, vy:0, r:CONFIG.ballRadius,
-    inLauncher:true, enteredArena:false,
-    canSplit:state.splitUsedThisStage<d.splitCount,
-    isSplitClone:false,
-    warpHold:0, trail:[]
-  }];
-  if(state.balls[0].canSplit) state.splitUsedThisStage++;
-  comboNoteIndex=0;
-}
-function startNewGame(){
-  initAudio();
-  state.totalScore=0;
-  state.ballsLeft=3;
-  state.rerolls=0;
-  state.inventory=[];
-  state.pendingSwap=null;
-  newlyUnlockedId=null;
-  renderUpgradeBadges();
-  setupStage(1);
-}
-function setupStage(n){
 <!-- ... existing code ... -->
-function renderReward(){
-  const cards=document.getElementById('reward-cards'); cards.innerHTML='';
-  const rerollBtn=document.getElementById('btn-use-reroll');
-  rerollBtn.textContent=`リロール使用 (残り ${state.rerolls})`;
-  rerollBtn.disabled = state.rerolls <= 0;
-
-  state.rewardChoices.forEach(upg=>{
-    const lv=levelOf(upg.id);
-    const div=document.createElement('button');
-    div.className='card' + (upg.cursed ? ' cursed' : '');
-    const tagHtml = upg.cursed ? '<span class="card-tag">CURSED PACT</span>' : '<span>＋</span>';
-    div.innerHTML='<div class="card-title"><span>'+upg.name+(lv?' Lv.'+lv+'→'+(lv+1):'')+'</span>'+tagHtml+'</div><div class="card-desc">'+upg.desc+'</div>';
-    div.onclick=()=>{ initAudio(); playTone(upg.cursed?220:587.33,'triangle',0.15,0.2,'reward'); gainUpgrade(upg); };
-    cards.appendChild(div);
-  });
-  const list=document.getElementById('inventory-list'); list.innerHTML='';
+function hideAllOverlays(){
+  ['screen-start','screen-reward','screen-help','screen-notes','screen-gameover'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  hideBuffTooltip();
+}
+function onGameOver(){
 <!-- ... existing code ... -->
-  if(!isChain&&ball&&ball.canSplit){
-    ball.canSplit=false;
-    if(state.balls.length<CONFIG.maxBalls){
-      state.balls.push({
-        x:ball.x+8, y:ball.y,
-        vx:-ball.vx*0.9+(Math.random()-0.5)*140, vy:ball.vy,
-        r:ball.r, inLauncher:false, enteredArena:true, canSplit:false, isSplitClone:true, warpHold:0, trail:[]
-      });
-      spawnFloatingText(ball.x,ball.y-24,'SPLIT!','#f472b6');
-    } else {
-      state.multiplier=Math.round((state.multiplier+0.5)*10)/10;
-      spawnFloatingText(ball.x,ball.y-24,'MAX BALL +0.5x','#38bdf8');
-    }
+  // 次の解放予告
+  const nextG = GIMMICK_CODEX.find(g => state.stage < g.unlockStage);
+  if(nextG){
+    const lockedDiv = document.createElement('div');
+    lockedDiv.className = 'help-item';
+    lockedDiv.style.opacity = '0.55';
+    lockedDiv.innerHTML = `
+      <div class="help-head"><span>？？？ （Stage ${nextG.unlockStage} で解放）</span><span>LOCKED</span></div>
+      <div class="help-body">ステージを進めると新しいギミックが盤面に登場し、ここへ記録されます。</div>
+    `;
+    list.appendChild(lockedDiv);
   }
-  if(!isChain&&d.thunderLevel>0){
-<!-- ... existing code ... -->
-  // ボール
-  state.balls.forEach(b=>{
-    if(b.warpHold > 0) return;
-    const trailCol = b.isSplitClone ? 'rgba(244,114,182,0.24)' : (b.canSplit ? 'rgba(56,189,248,0.22)' : 'rgba(248,250,252,0.15)');
-    const glowCol  = b.isSplitClone ? '#f472b6' : (b.canSplit ? '#38bdf8' : '#ffffff');
-    const bodyCol  = b.isSplitClone ? '#f9a8d4' : (b.canSplit ? '#7dd3fc' : '#f8fafc');
-    b.trail.forEach((pt,idx)=>{
-      ctx.beginPath(); ctx.arc(pt.x,pt.y,b.r*(idx/Math.max(1,b.trail.length))*0.7,0,Math.PI*2);
-      ctx.fillStyle=trailCol; ctx.fill();
-    });
-    glowCircle(b.x,b.y,b.r+6,glowCol,0.2);
-    ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
-    ctx.fillStyle=bodyCol; ctx.fill();
-    if(b.isSplitClone){
-      ctx.lineWidth=2; ctx.strokeStyle='#ec4899'; ctx.stroke();
-    }
-  });
+}
 
-  // パーティクル＆テキスト
+// --- パッチノートモーダル ---
+function openNotes(){
+  if(state.mode === 'NOTES') return;
+  state.prevMode = state.mode;
+  state.mode = 'NOTES';
+  const list = document.getElementById('notes-list');
+  list.innerHTML = '';
+  PATCH_NOTES.forEach(n => {
+    const div = document.createElement('div');
+    div.className = 'help-item' + (n.isLatest ? ' new-unlock' : '');
+    const lis = n.items.map(t => `<li>${t}</li>`).join('');
+    div.innerHTML = `
+      <div class="help-head"><span>${n.version}</span><span>${n.date}</span></div>
+      <ul class="note-ul">${lis}</ul>
+    `;
+    list.appendChild(div);
+  });
+  document.getElementById('screen-notes').classList.remove('hidden');
+}
+function closeNotes(){
+  document.getElementById('screen-notes').classList.add('hidden');
+  state.mode = state.prevMode;
+}
+
+// --- 報酬・呪い契約・交換・売却 ---
+function rollChoices(){
+  const normalPool = UPGRADE_POOL.filter(u => !u.cursed);
+  // Stage 5以上からデメリット付き呪い契約を解禁
+  const cursePool = state.stage >= 5
+    ? UPGRADE_POOL.filter(u => u.cursed && (u.id !== 'curse_fragile' || state.ballsLeft >= 2))
+    : [];
+
+  // 通常枠2つ ＋ 呪い契約枠1つ（Stage 5以上・65%確率で混入）
+  const shuffledNormal = [...normalPool].sort(()=>Math.random()-0.5);
+  if(cursePool.length > 0 && Math.random() < 0.65){
+    const curse = cursePool[Math.floor(Math.random() * cursePool.length)];
+    state.rewardChoices = [shuffledNormal[0], shuffledNormal[1], curse].sort(()=>Math.random()-0.5);
+  } else {
+    state.rewardChoices = shuffledNormal.slice(0, 3);
+  }
+  renderReward();
+}
+function onStageClear(){
 <!-- ... existing code ... -->
+  state.inventory.forEach((it,idx)=>{
+    const meta = upgradeById(it.id);
+    const row=document.createElement('div');
+    row.className='inv-row' + (meta.cursed ? ' cursed' : '');
+    const label=document.createElement('span');
+    label.style.cursor='help';
+    label.textContent=meta.name+' Lv.'+it.level;
+    label.onmouseenter=(e)=>showBuffTooltip(e, meta, it.level);
+    label.onmouseleave=hideBuffTooltip;
+    label.onclick=(e)=>{ e.stopPropagation(); showBuffTooltip(e, meta, it.level); };
+    row.appendChild(label);
+    if(state.pendingSwap){
+<!-- ... existing code ... -->
+window.addEventListener('keydown',e=>{
+  if(e.code==='Escape'){
+    if(state.mode==='HELP'){ closeHelp(); return; }
+    if(state.mode==='NOTES'){ closeNotes(); return; }
+  }
+  if(state.mode!=='PLAYING') return;
+  if(e.code==='ArrowLeft'||e.code==='KeyA'){ if(!state.leftPressed) playFlipperSound(); state.leftPressed=true; }
+<!-- ... existing code ... -->
+document.getElementById('btn-start').onclick=startNewGame;
+document.getElementById('btn-retry').onclick=startNewGame;
+document.getElementById('btn-help').onclick=openHelp;
+document.getElementById('btn-close-help').onclick=closeHelp;
+document.getElementById('btn-start-notes').onclick=openNotes;
 document.getElementById('btn-notes').onclick=openNotes;
 document.getElementById('btn-close-notes').onclick=closeNotes;
 document.getElementById('btn-use-reroll').onclick=()=>{
-  if(state.rerolls <= 0) return;
-  initAudio();
-  playTone(440,'triangle',0.12,0.16,'reroll');
-  state.rerolls--;
-  state.pendingSwap = null;
-  document.getElementById('reward-msg').textContent = `リロールを使用しました！（残り ${state.rerolls} 回）`;
-  rollChoices();
-};
-document.getElementById('btn-skip-reward').onclick=()=>{
-  initAudio();
-  playTone(523.25,'sine',0.12,0.14,'skip');
-  state.rerolls++;
-  finishReward();
-};
-document.getElementById('game-wrapper').addEventListener('click', hideBuffTooltip);
-
-resetTargets(); updateHUD();
 <!-- ... existing code ... -->
